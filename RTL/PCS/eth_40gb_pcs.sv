@@ -9,10 +9,10 @@ module eth_40gb_pcs (
 
   // Serial interface
   input  logic [3:0]   rx_phy_clk,
-  input  logic [263:0] rx_parallel_data,
+  input  logic [127:0] rx_parallel_data,
   
   input  logic [3:0]   tx_phy_clk,
-  output logic [263:0] tx_parallel_data
+  output logic [127:0] tx_parallel_data
 );
   
   genvar i, j;
@@ -37,15 +37,17 @@ module eth_40gb_pcs (
   ////////////////////////////////////////////////////////////////////
   logic [3:0] bitslip;
   logic [3:0] marker_detect;
+  logic [1:0] marker_idx [3:0];
   logic [3:0] bip_valid;
   (* preserve_for_debug *) logic [3:0] block_locked;
+  logic [65:0] rx_skewed [3:0];
   logic [65:0] rx_scrambled [3:0];
   logic [255:0] rx_descrambled;
   logic [65:0] rx_encoded [3:0];
 
   generate
     for (i = 0; i < 4; i++) begin
-      /* rx_async_gearbox rx_async_gearbox_i (
+      rx_async_gearbox rx_async_gearbox_i (
         .clk_in(rx_phy_clk[i]),
         .clk_in_reset(),
         .clk_out(core_clk),
@@ -53,33 +55,43 @@ module eth_40gb_pcs (
         .data_in(rx_parallel_data[i*32+:32]),
         .valid_in(1'b1),
         .bitslip(bitslip[i]),
-        .data_out(rx_scrambled[i]),
+        .data_out(rx_skewed[i]),
         .valid_out()
-      ); */
-
-      assign rx_scrambled[i] = rx_parallel_data[i*66+:66];
-
-      /* block_sync block_sync_i (
-        .clk(core_clk),
-        .reset(core_reset),
-        .sync_bits(rx_scrambled[i][1:0]),
-        .bitslip(rx_bitslip[i]),
-        .block_locked(block_locked[i])
-      ); */
-
-      alignment_extractor #(
-        .LANE_NUMBER(i)
-      ) alignment_extractor_1 (
-        .clk(core_clk),
-        .reset(core_reset),
-        .block_in(rx_scrambled[i]),
-        .marker_detect(marker_detect[i]),
-        .bip_valid(bip_valid[i])
       );
 
+      block_sync block_sync_i (
+        .clk(core_clk),
+        .reset(core_reset),
+        .sync_bits(rx_skewed[i][1:0]),
+        .bitslip(bitslip[i]),
+        .block_locked(block_locked[i])
+      );
+
+      alignment_extractor alignment_extractor_i (
+        .clk(core_clk),
+        .reset(core_reset),
+        .block_in(rx_skewed[i]),
+        .marker_detect(marker_detect[i]),
+        .marker_idx(marker_idx[i]),
+        .bip_valid(bip_valid[i])
+      );
     end
   endgenerate
 
+
+  lane_deskew #(
+    .REORDER_ENABLE(0)
+  ) lane_deskew_i (
+    .clk(core_clk),
+    .reset(core_reset),
+    .skewed_data({rx_skewed[3],rx_skewed[2],rx_skewed[1],rx_skewed[0]}),
+    .marker_detect(marker_detect),
+    .marker_idx({marker_idx[3],marker_idx[2],marker_idx[1],marker_idx[0]}),
+    .deskewed_data({rx_scrambled[3],rx_scrambled[2],rx_scrambled[1],rx_scrambled[0]}),
+    .align_val(),
+    .order_val()
+  );
+  
   descrambler descrambler_i (
     .clk(core_clk),
     .reset(core_reset),
@@ -149,10 +161,7 @@ module eth_40gb_pcs (
 
       assign tx_lane[i] = jam_alignment_marker ? tx_alignment_marker[i] : tx_scrambled_block[i];
 
-
-      assign tx_parallel_data[i*66+:66] = tx_lane[i];
-
-      /* tx_async_gearbox tx_async_gearbox_i (
+      tx_async_gearbox tx_async_gearbox_i (
         .clk_in(core_clk),
         .clk_in_reset(core_reset),
         .clk_out(tx_phy_clk[i]),
@@ -161,7 +170,7 @@ module eth_40gb_pcs (
         .valid_in(1),
         .data_out(tx_parallel_data[i*32+:32]),
         .valid_out()
-      ); */
+      );
 
     end
   endgenerate

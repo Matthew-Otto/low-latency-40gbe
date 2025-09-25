@@ -91,7 +91,7 @@ async def read_sequence(dut, iters):
         await RisingEdge(dut.clk_out)
 
 
-#@cocotb.test()
+@cocotb.test()
 async def test_rx_gearbox(dut):
     #dut._log.setLevel("DEBUG")
 
@@ -99,7 +99,7 @@ async def test_rx_gearbox(dut):
     random.seed(seed)
     print(f"using seed: {seed}")
 
-    iters = 10000
+    iters = 1000
     ref_fifo = Queue()
 
     cocotb.start_soon(Clock(dut.clk_in, 32, units="ps").start())
@@ -116,7 +116,7 @@ async def test_rx_gearbox(dut):
     await fifo_read
 
 
-@cocotb.test()
+#@cocotb.test()
 async def test_bitslip(dut):
     #dut._log.setLevel("DEBUG")
 

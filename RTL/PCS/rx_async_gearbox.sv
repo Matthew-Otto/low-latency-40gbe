@@ -22,6 +22,7 @@ module rx_async_gearbox (
   localparam ADDR_SIZE = $clog2(BUFFER_SIZE);
   localparam PTR_SIZE = $clog2(BUFFER_SIZE<<5);
 
+
   logic empty;
   logic wr_en;
   logic [4:0]   sel_addr;
@@ -40,24 +41,23 @@ module rx_async_gearbox (
   logic [PTR_SIZE-1:0]  w_ptr_b_sync;
 
 
+
   //// write (clk_in) domain
-  // TODO: FULL
   assign next_w_ptr_b = w_ptr_b + 32;
-  //assign next_w_addr_g = next_w_ptr_b ^ (next_w_ptr_b >> 1);
-  assign wr_en = valid_in && ~clk_in_reset;
+  //assign wr_en = valid_in_buf && ~clk_in_reset;
 
   always_ff @(posedge clk_in or posedge clk_in_reset) begin
     if (clk_in_reset) begin
       w_ptr_b <= 0;
       w_addr_g <= 0;
-    end else if (valid_in) begin
+    end else begin
       w_ptr_b <= next_w_ptr_b;
       w_addr_g <= (next_w_ptr_b >> 5) ^ (next_w_ptr_b >> 6);
     end
   end
 
   always_ff @(posedge clk_in) begin
-    if (wr_en)
+    if (~clk_in_reset)
       buffer[w_ptr_b>>5] <= data_in;
   end
 

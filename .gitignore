@@ -9,5 +9,6 @@ quartus/
 
 __pycache__
 sim_build
-dump.fst
+*.fst
+*.vcd
 results.xml

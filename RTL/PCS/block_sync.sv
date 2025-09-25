@@ -57,6 +57,7 @@ module block_sync (
       end
 
       LOCKED : begin
+        block_locked = 1;
         if (error_cnt[4])
           next_state = LOS;
       end

@@ -959,53 +959,6 @@ https://fpgasoftware.intel.com/eula.-->
       </ipxact:vendorExtensions>
     </ipxact:busInterface>
     <ipxact:busInterface>
-      <ipxact:name>tx_clkout2</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>clk</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>tx_clkout2</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>output</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
       <ipxact:name>rx_clkout</ipxact:name>
       <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
       <ipxact:abstractionTypes>
@@ -1053,53 +1006,6 @@ https://fpgasoftware.intel.com/eula.-->
       </ipxact:vendorExtensions>
     </ipxact:busInterface>
     <ipxact:busInterface>
-      <ipxact:name>rx_clkout2</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>clk</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>rx_clkout2</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>output</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
       <ipxact:name>tx_parallel_data</ipxact:name>
       <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
       <ipxact:abstractionTypes>
@@ -1112,100 +1018,6 @@ https://fpgasoftware.intel.com/eula.-->
               </ipxact:logicalPort>
               <ipxact:physicalPort>
                 <ipxact:name>tx_parallel_data</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>input</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
-      <ipxact:name>tx_control</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>tx_control</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>tx_control</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>input</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
-      <ipxact:name>tx_enh_data_valid</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>tx_enh_data_valid</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>tx_enh_data_valid</ipxact:name>
               </ipxact:physicalPort>
             </ipxact:portMap>
           </ipxact:portMaps>
@@ -1335,100 +1147,6 @@ https://fpgasoftware.intel.com/eula.-->
       </ipxact:vendorExtensions>
     </ipxact:busInterface>
     <ipxact:busInterface>
-      <ipxact:name>rx_control</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>rx_control</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>rx_control</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>output</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
-      <ipxact:name>rx_enh_data_valid</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>rx_enh_data_valid</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>rx_enh_data_valid</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>output</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
       <ipxact:name>unused_rx_parallel_data</ipxact:name>
       <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
       <ipxact:abstractionTypes>
@@ -1441,53 +1159,6 @@ https://fpgasoftware.intel.com/eula.-->
               </ipxact:logicalPort>
               <ipxact:physicalPort>
                 <ipxact:name>unused_rx_parallel_data</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-          </ipxact:portMaps>
-        </ipxact:abstractionType>
-      </ipxact:abstractionTypes>
-      <ipxact:slave></ipxact:slave>
-      <ipxact:parameters>
-        <ipxact:parameter parameterId="associatedClock" type="string">
-          <ipxact:name>associatedClock</ipxact:name>
-          <ipxact:displayName>associatedClock</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="associatedReset" type="string">
-          <ipxact:name>associatedReset</ipxact:name>
-          <ipxact:displayName>associatedReset</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="prSafe" type="bit">
-          <ipxact:name>prSafe</ipxact:name>
-          <ipxact:displayName>Partial Reconfiguration Safe</ipxact:displayName>
-          <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-      </ipxact:parameters>
-      <ipxact:vendorExtensions>
-        <altera:altera_assignments>
-          <ipxact:parameters>
-            <ipxact:parameter parameterId="ui.blockdiagram.direction" type="string">
-              <ipxact:name>ui.blockdiagram.direction</ipxact:name>
-              <ipxact:value>output</ipxact:value>
-            </ipxact:parameter>
-          </ipxact:parameters>
-        </altera:altera_assignments>
-      </ipxact:vendorExtensions>
-    </ipxact:busInterface>
-    <ipxact:busInterface>
-      <ipxact:name>rx_enh_blk_lock</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:busType>
-      <ipxact:abstractionTypes>
-        <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="25.1"></ipxact:abstractionRef>
-          <ipxact:portMaps>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>rx_enh_blk_lock</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>rx_enh_blk_lock</ipxact:name>
               </ipxact:physicalPort>
             </ipxact:portMap>
           </ipxact:portMaps>
@@ -1896,43 +1567,7 @@ https://fpgasoftware.intel.com/eula.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
-        <ipxact:name>tx_clkout2</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>3</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
         <ipxact:name>rx_clkout</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>3</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>rx_clkout2</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>out</ipxact:direction>
           <ipxact:vectors>
@@ -1956,43 +1591,7 @@ https://fpgasoftware.intel.com/eula.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>255</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>tx_control</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>in</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>tx_enh_data_valid</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>in</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>3</ipxact:right>
+              <ipxact:right>127</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2010,7 +1609,7 @@ https://fpgasoftware.intel.com/eula.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>51</ipxact:right>
+              <ipxact:right>191</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2028,43 +1627,7 @@ https://fpgasoftware.intel.com/eula.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>255</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>rx_control</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>rx_enh_data_valid</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>3</ipxact:right>
+              <ipxact:right>127</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2082,25 +1645,7 @@ https://fpgasoftware.intel.com/eula.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>51</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>rx_enh_blk_lock</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>3</ipxact:right>
+              <ipxact:right>191</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2920,12 +2465,12 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="enh_pcs_pma_width" type="int">
           <ipxact:name>enh_pcs_pma_width</ipxact:name>
           <ipxact:displayName>Enhanced PCS / PMA interface width</ipxact:displayName>
-          <ipxact:value>64</ipxact:value>
+          <ipxact:value>32</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="enh_pld_pcs_width" type="int">
           <ipxact:name>enh_pld_pcs_width</ipxact:name>
           <ipxact:displayName>FPGA fabric / Enhanced PCS interface width</ipxact:displayName>
-          <ipxact:value>66</ipxact:value>
+          <ipxact:value>32</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="enh_low_latency_enable" type="int">
           <ipxact:name>enh_low_latency_enable</ipxact:name>
@@ -3075,12 +2620,12 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="enh_rx_blksync_enable" type="int">
           <ipxact:name>enh_rx_blksync_enable</ipxact:name>
           <ipxact:displayName>Enable RX block synchronizer</ipxact:displayName>
-          <ipxact:value>1</ipxact:value>
+          <ipxact:value>0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="enable_port_rx_enh_blk_lock" type="int">
           <ipxact:name>enable_port_rx_enh_blk_lock</ipxact:name>
           <ipxact:displayName>Enable rx_enh_blk_lock port</ipxact:displayName>
-          <ipxact:value>1</ipxact:value>
+          <ipxact:value>0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="enh_tx_bitslip_enable" type="int">
           <ipxact:name>enh_tx_bitslip_enable</ipxact:name>
@@ -3185,12 +2730,12 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="tx_fifo_mode" type="string">
           <ipxact:name>tx_fifo_mode</ipxact:name>
           <ipxact:displayName>TX Core Interface FIFO mode</ipxact:displayName>
-          <ipxact:value>Phase compensation</ipxact:value>
+          <ipxact:value>Register</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="tx_fifo_pfull" type="int">
           <ipxact:name>tx_fifo_pfull</ipxact:name>
           <ipxact:displayName>TX FIFO partially full threshold</ipxact:displayName>
-          <ipxact:value>10</ipxact:value>
+          <ipxact:value>5</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="tx_fifo_pempty" type="int">
           <ipxact:name>tx_fifo_pempty</ipxact:name>
@@ -3235,12 +2780,12 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="rx_fifo_mode" type="string">
           <ipxact:name>rx_fifo_mode</ipxact:name>
           <ipxact:displayName>RX PCS-Core Interface FIFO mode (PCS FIFO-Core FIFO)</ipxact:displayName>
-          <ipxact:value>Phase compensation</ipxact:value>
+          <ipxact:value>Register</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="rx_fifo_pfull" type="int">
           <ipxact:name>rx_fifo_pfull</ipxact:name>
           <ipxact:displayName>RX FIFO partially full threshold</ipxact:displayName>
-          <ipxact:value>10</ipxact:value>
+          <ipxact:value>5</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="rx_fifo_pempty" type="int">
           <ipxact:name>rx_fifo_pempty</ipxact:name>
@@ -3315,12 +2860,12 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="tx_clkout_sel" type="string">
           <ipxact:name>tx_clkout_sel</ipxact:name>
           <ipxact:displayName>Selected tx_clkout clock source</ipxact:displayName>
-          <ipxact:value>pcs_clkout</ipxact:value>
+          <ipxact:value>pcs_x2_clkout</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="enable_port_tx_clkout2" type="int">
           <ipxact:name>enable_port_tx_clkout2</ipxact:name>
           <ipxact:displayName>Enable tx_clkout2 port</ipxact:displayName>
-          <ipxact:value>1</ipxact:value>
+          <ipxact:value>0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="tx_clkout2_sel" type="string">
           <ipxact:name>tx_clkout2_sel</ipxact:name>
@@ -3355,12 +2900,12 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="rx_clkout_sel" type="string">
           <ipxact:name>rx_clkout_sel</ipxact:name>
           <ipxact:displayName>Selected rx_clkout clock source</ipxact:displayName>
-          <ipxact:value>pcs_clkout</ipxact:value>
+          <ipxact:value>pcs_x2_clkout</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="enable_port_rx_clkout2" type="int">
           <ipxact:name>enable_port_rx_clkout2</ipxact:name>
           <ipxact:displayName>Enable rx_clkout2 port</ipxact:displayName>
-          <ipxact:value>1</ipxact:value>
+          <ipxact:value>0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="rx_clkout2_sel" type="string">
           <ipxact:name>rx_clkout2_sel</ipxact:name>
@@ -3445,7 +2990,7 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="ovrd_tx_dv_mode" type="int">
           <ipxact:name>ovrd_tx_dv_mode</ipxact:name>
           <ipxact:displayName>Enable TX Data Valid Gen manual setting</ipxact:displayName>
-          <ipxact:value>1</ipxact:value>
+          <ipxact:value>0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="usr_tx_dv_mode" type="string">
           <ipxact:name>usr_tx_dv_mode</ipxact:name>
@@ -3455,7 +3000,7 @@ https://fpgasoftware.intel.com/eula.-->
         <ipxact:parameter parameterId="ovrd_rx_dv_mode" type="int">
           <ipxact:name>ovrd_rx_dv_mode</ipxact:name>
           <ipxact:displayName>Enable RX Data Valid Rcv manual setting</ipxact:displayName>
-          <ipxact:value>1</ipxact:value>
+          <ipxact:value>0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="usr_rx_dv_mode" type="string">
           <ipxact:name>usr_rx_dv_mode</ipxact:name>
@@ -3757,12 +3302,8 @@ https://fpgasoftware.intel.com/eula.-->
       <altera:interface_mapping altera:name="rx_clkout" altera:internal="xcvr_native_s10_htile_0.rx_clkout" altera:type="conduit" altera:dir="end">
         <altera:port_mapping altera:name="rx_clkout" altera:internal="rx_clkout"></altera:port_mapping>
       </altera:interface_mapping>
-      <altera:interface_mapping altera:name="rx_clkout2" altera:internal="xcvr_native_s10_htile_0.rx_clkout2" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="rx_clkout2" altera:internal="rx_clkout2"></altera:port_mapping>
-      </altera:interface_mapping>
-      <altera:interface_mapping altera:name="rx_control" altera:internal="xcvr_native_s10_htile_0.rx_control" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="rx_control" altera:internal="rx_control"></altera:port_mapping>
-      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="rx_clkout2" altera:internal="xcvr_native_s10_htile_0.rx_clkout2"></altera:interface_mapping>
+      <altera:interface_mapping altera:name="rx_control" altera:internal="xcvr_native_s10_htile_0.rx_control"></altera:interface_mapping>
       <altera:interface_mapping altera:name="rx_coreclkin" altera:internal="xcvr_native_s10_htile_0.rx_coreclkin" altera:type="conduit" altera:dir="end">
         <altera:port_mapping altera:name="rx_coreclkin" altera:internal="rx_coreclkin"></altera:port_mapping>
       </altera:interface_mapping>
@@ -3773,12 +3314,8 @@ https://fpgasoftware.intel.com/eula.-->
       <altera:interface_mapping altera:name="rx_digitalreset_stat" altera:internal="xcvr_native_s10_htile_0.rx_digitalreset_stat" altera:type="conduit" altera:dir="end">
         <altera:port_mapping altera:name="rx_digitalreset_stat" altera:internal="rx_digitalreset_stat"></altera:port_mapping>
       </altera:interface_mapping>
-      <altera:interface_mapping altera:name="rx_enh_blk_lock" altera:internal="xcvr_native_s10_htile_0.rx_enh_blk_lock" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="rx_enh_blk_lock" altera:internal="rx_enh_blk_lock"></altera:port_mapping>
-      </altera:interface_mapping>
-      <altera:interface_mapping altera:name="rx_enh_data_valid" altera:internal="xcvr_native_s10_htile_0.rx_enh_data_valid" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="rx_enh_data_valid" altera:internal="rx_enh_data_valid"></altera:port_mapping>
-      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="rx_enh_blk_lock" altera:internal="xcvr_native_s10_htile_0.rx_enh_blk_lock"></altera:interface_mapping>
+      <altera:interface_mapping altera:name="rx_enh_data_valid" altera:internal="xcvr_native_s10_htile_0.rx_enh_data_valid"></altera:interface_mapping>
       <altera:interface_mapping altera:name="rx_enh_highber" altera:internal="xcvr_native_s10_htile_0.rx_enh_highber"></altera:interface_mapping>
       <altera:interface_mapping altera:name="rx_fifo_del" altera:internal="xcvr_native_s10_htile_0.rx_fifo_del"></altera:interface_mapping>
       <altera:interface_mapping altera:name="rx_fifo_empty" altera:internal="xcvr_native_s10_htile_0.rx_fifo_empty"></altera:interface_mapping>
@@ -3818,12 +3355,8 @@ https://fpgasoftware.intel.com/eula.-->
       <altera:interface_mapping altera:name="tx_clkout" altera:internal="xcvr_native_s10_htile_0.tx_clkout" altera:type="conduit" altera:dir="end">
         <altera:port_mapping altera:name="tx_clkout" altera:internal="tx_clkout"></altera:port_mapping>
       </altera:interface_mapping>
-      <altera:interface_mapping altera:name="tx_clkout2" altera:internal="xcvr_native_s10_htile_0.tx_clkout2" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="tx_clkout2" altera:internal="tx_clkout2"></altera:port_mapping>
-      </altera:interface_mapping>
-      <altera:interface_mapping altera:name="tx_control" altera:internal="xcvr_native_s10_htile_0.tx_control" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="tx_control" altera:internal="tx_control"></altera:port_mapping>
-      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="tx_clkout2" altera:internal="xcvr_native_s10_htile_0.tx_clkout2"></altera:interface_mapping>
+      <altera:interface_mapping altera:name="tx_control" altera:internal="xcvr_native_s10_htile_0.tx_control"></altera:interface_mapping>
       <altera:interface_mapping altera:name="tx_coreclkin" altera:internal="xcvr_native_s10_htile_0.tx_coreclkin" altera:type="conduit" altera:dir="end">
         <altera:port_mapping altera:name="tx_coreclkin" altera:internal="tx_coreclkin"></altera:port_mapping>
       </altera:interface_mapping>
@@ -3835,9 +3368,7 @@ https://fpgasoftware.intel.com/eula.-->
       </altera:interface_mapping>
       <altera:interface_mapping altera:name="tx_dll_lock" altera:internal="xcvr_native_s10_htile_0.tx_dll_lock"></altera:interface_mapping>
       <altera:interface_mapping altera:name="tx_enh_bitslip" altera:internal="xcvr_native_s10_htile_0.tx_enh_bitslip"></altera:interface_mapping>
-      <altera:interface_mapping altera:name="tx_enh_data_valid" altera:internal="xcvr_native_s10_htile_0.tx_enh_data_valid" altera:type="conduit" altera:dir="end">
-        <altera:port_mapping altera:name="tx_enh_data_valid" altera:internal="tx_enh_data_valid"></altera:port_mapping>
-      </altera:interface_mapping>
+      <altera:interface_mapping altera:name="tx_enh_data_valid" altera:internal="xcvr_native_s10_htile_0.tx_enh_data_valid"></altera:interface_mapping>
       <altera:interface_mapping altera:name="tx_err_ins" altera:internal="xcvr_native_s10_htile_0.tx_err_ins"></altera:interface_mapping>
       <altera:interface_mapping altera:name="tx_fifo_empty" altera:internal="xcvr_native_s10_htile_0.tx_fifo_empty"></altera:interface_mapping>
       <altera:interface_mapping altera:name="tx_fifo_full" altera:internal="xcvr_native_s10_htile_0.tx_fifo_full"></altera:interface_mapping>
