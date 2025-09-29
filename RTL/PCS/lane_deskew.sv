@@ -15,6 +15,7 @@ module lane_deskew #(
   input  logic [3:0]  marker_detect,
   input  logic [1:0]  marker_idx [3:0],
   output logic [65:0] deskewed_data [3:0],
+  output logic        marker,
   output logic        align_val,
   output logic        order_val
 );
@@ -35,6 +36,7 @@ module lane_deskew #(
   logic [3:0]           order_known;
   logic [1:0]           reorder_idx [3:0];
 
+  assign marker = all_markers_seen;
 
   ///////////////////////////////////////////
   //// deskew logic /////////////////////////

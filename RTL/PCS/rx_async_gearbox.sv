@@ -10,7 +10,6 @@ module rx_async_gearbox (
 
   // clk_in domain
   input  logic [31:0] data_in,
-  input  logic        valid_in,
 
   // clk_out domain
   input  logic        bitslip,

@@ -68,16 +68,16 @@ module block_encoder (
 
   always_comb begin
     case (code)
-      IDLE  : block_out = {56'h0, 8'h78, 2'b01};
-      START : block_out = {data_in[63:8], 8'h1E, 2'b01};
+      IDLE  : block_out = {56'h0, 8'h1E, 2'b01};
+      START : block_out = {data_in[63:8], 8'h78, 2'b01};
       DATA  : block_out = {data_in, 2'b10};
-      END0  : block_out = {56'h0, 8'hE1, 2'b01};
+      END0  : block_out = {56'h0, 8'h87, 2'b01};
       END1  : block_out = {48'h0, data_in[7:0], 8'h99, 2'b01};
-      END2  : block_out = {40'h0, data_in[15:0], 8'h55, 2'b01};
-      END3  : block_out = {32'h0, data_in[23:0], 8'h2D, 2'b01};
-      END4  : block_out = {24'h0, data_in[31:0], 8'h33, 2'b01};
-      END5  : block_out = {16'h0, data_in[39:0], 8'h4B, 2'b01};
-      END6  : block_out = {8'h0,  data_in[47:0], 8'h87, 2'b01};
+      END2  : block_out = {40'h0, data_in[15:0], 8'hAA, 2'b01};
+      END3  : block_out = {32'h0, data_in[23:0], 8'hB4, 2'b01};
+      END4  : block_out = {24'h0, data_in[31:0], 8'hCC, 2'b01};
+      END5  : block_out = {16'h0, data_in[39:0], 8'hD2, 2'b01};
+      END6  : block_out = {8'h0,  data_in[47:0], 8'hE1, 2'b01};
       END7  : block_out = {data_in[55:0], 8'hFF, 2'b01};
     endcase
   end

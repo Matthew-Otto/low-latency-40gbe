@@ -6,7 +6,6 @@ from cocotb.clock import Clock
 from queue import Queue
 
 
-@cocotb.coroutine
 async def reset(dut):
     await RisingEdge(dut.clk_in)
     dut.clk_in_reset.value = 1
@@ -21,9 +20,7 @@ async def write_data(dut, ref_fifo, iters):
         ref_fifo.put(block)
         dut._log.debug(f"{_} writing data >>{hex(block)}")
         dut.data_in.value = block
-        dut.valid_in.value = 1
         await RisingEdge(dut.clk_in)
-    dut.valid_in.value = 0
 
 
 async def read_data(dut, ref_fifo, iters):

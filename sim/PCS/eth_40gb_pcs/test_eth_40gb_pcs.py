@@ -6,7 +6,6 @@ from cocotb.clock import Clock
 from queue import Queue
 
 
-@cocotb.coroutine
 async def reset(dut):
     await RisingEdge(dut.core_clk)
     dut.core_reset.value = 1
