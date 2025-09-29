@@ -6,7 +6,6 @@ module tx_async_gearbox (
   input  logic        clk_in,
   input  logic        clk_in_reset,
   input  logic        clk_out,
-  input  logic        clk_out_reset,
 
   // clk_in domain
   input  logic [65:0] data_in,
@@ -66,6 +65,14 @@ module tx_async_gearbox (
   ///////////////////////////////////////
   ////// read (clk_out) domain //////////
   ///////////////////////////////////////
+
+  // reset sync
+  logic clk_out_reset;
+  reset_sync reset_sync_i (
+    .clk(clk_out),
+    .async_reset(clk_in_reset),
+    .sync_reset(clk_out_reset)
+  );
 
   assign empty = (rd_ptr == wr_ptr_sync);
 

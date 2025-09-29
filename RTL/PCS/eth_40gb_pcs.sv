@@ -177,7 +177,6 @@ module eth_40gb_pcs (
       .clk_in(core_clk),
       .clk_in_reset(core_reset),
       .clk_out(tx_phy_clk[i]),
-      .clk_out_reset(),
       .data_in(tx_lane[i]),
       .valid_in(1),
       .data_out(tx_parallel_data[i*32+:32]),

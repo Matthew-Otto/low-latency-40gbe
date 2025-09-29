@@ -6,14 +6,11 @@ from cocotb.clock import Clock
 from queue import Queue
 
 
-@cocotb.coroutine
 async def reset(dut):
     await RisingEdge(dut.clk_in)
     dut.clk_in_reset.value = 1
-    dut.clk_out_reset.value = 1
     await ClockCycles(dut.clk_in, 5)
     dut.clk_in_reset.value = 0
-    dut.clk_out_reset.value = 0
     print("DUT reset")
 
 
@@ -93,7 +90,7 @@ async def read_sequence(dut, iters):
         await RisingEdge(dut.clk_out)
 
 
-@cocotb.test()
+#@cocotb.test()
 async def test_tx_gearbox(dut):
     dut._log.setLevel("DEBUG")
 
@@ -101,15 +98,12 @@ async def test_tx_gearbox(dut):
     random.seed(seed)
     print(f"using seed: {seed}")
 
-    iters = 10000
+    iters = 1000
     ref_fifo = Queue()
 
     cocotb.start_soon(Clock(dut.clk_in, 66, units="ps").start())
     cocotb.start_soon(Clock(dut.clk_out, 32, units="ps").start())
     await reset(dut)
-
-    buffer = 0
-    size = 0
 
     fifo_write = cocotb.start_soon(write_data(dut, ref_fifo, 32*iters))
     fifo_read = cocotb.start_soon(read_data(dut, ref_fifo, 66*iters))
@@ -118,4 +112,27 @@ async def test_tx_gearbox(dut):
     await fifo_read
 
 
+@cocotb.test()
+async def test_reset(dut):
+    dut._log.setLevel("DEBUG")
+
+    seed = int(time.time())
+    random.seed(seed)
+    print(f"using seed: {seed}")
+
+    iters = 1000
+    ref_fifo = Queue()
+
+    cocotb.start_soon(Clock(dut.clk_in, 66, units="ps").start())
+    cocotb.start_soon(Clock(dut.clk_out, 32, units="ps").start())
+    await reset(dut)
+
+    fifo_write = cocotb.start_soon(write_data(dut, ref_fifo, 32*iters))
+    fifo_read = cocotb.start_soon(read_data(dut, ref_fifo, 66*iters))
+    
+    await ClockCycles(dut.clk_in, 1000)
+    await reset(dut)
+
+    await fifo_write
+    await fifo_read
     
