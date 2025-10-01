@@ -90,21 +90,18 @@ async def read_sequence(dut, iters):
 
 @cocotb.test()
 async def test_rx_gearbox(dut):
-    #dut._log.setLevel("DEBUG")
+    dut._log.setLevel("DEBUG")
 
     seed = int(time.time())
     random.seed(seed)
     print(f"using seed: {seed}")
 
-    iters = 1000
+    iters = 10000
     ref_fifo = Queue()
 
-    cocotb.start_soon(Clock(dut.clk_in, 32, units="ps").start())
-    cocotb.start_soon(Clock(dut.clk_out, 66, units="ps").start())
+    cocotb.start_soon(Clock(dut.clk_in, 32, unit="ps").start())
+    cocotb.start_soon(Clock(dut.clk_out, 66, unit="ps").start())
     await reset(dut)
-
-    buffer = 0
-    size = 0
 
     fifo_write = cocotb.start_soon(write_data(dut, ref_fifo, 66*iters))
     fifo_read = cocotb.start_soon(read_data(dut, ref_fifo, 32*iters))
@@ -127,9 +124,6 @@ async def test_bitslip(dut):
     cocotb.start_soon(Clock(dut.clk_in, 32, units="ps").start())
     cocotb.start_soon(Clock(dut.clk_out, 66, units="ps").start())
     await reset(dut)
-
-    buffer = 0
-    size = 0
 
     fifo_write = cocotb.start_soon(write_sequence(dut,  66*iters))
     fifo_read = cocotb.start_soon(read_sequence(dut, 32*iters))

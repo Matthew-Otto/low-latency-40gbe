@@ -95,9 +95,13 @@ module tx_async_gearbox (
   end
 
   // cross clocks
+  always_ff @(negedge clk_out or posedge clk_out_reset) begin
+    if (clk_out_reset) wr_ptr_g_sync1 <= 0;
+    else               wr_ptr_g_sync1 <= wr_ptr_g;
+  end
   always_ff @(posedge clk_out or posedge clk_out_reset) begin
-    if (clk_out_reset) {wr_ptr_g_sync2, wr_ptr_g_sync1} <= 0;
-    else               {wr_ptr_g_sync2, wr_ptr_g_sync1} <= {wr_ptr_g_sync1, wr_ptr_g};
+    if (clk_out_reset) wr_ptr_g_sync2 <= 0;
+    else               wr_ptr_g_sync2 <= wr_ptr_g_sync1;
   end
   // convert gray code back to binary
   always_comb begin

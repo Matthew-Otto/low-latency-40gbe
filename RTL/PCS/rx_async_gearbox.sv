@@ -23,18 +23,16 @@ module rx_async_gearbox (
 
 
   logic empty;
-  logic wr_en;
   logic [4:0]   sel_addr;
   logic [127:0] read_row;
   logic [65:0]  data_out_sel;
 
   (* ramstyle = "logic" *) logic [31:0] buffer [BUFFER_SIZE-1:0];
-  logic [PTR_SIZE-1:0]  w_ptr_b, next_w_ptr_b;
   logic [ADDR_SIZE-1:0] w_addr_g;
+  logic [ADDR_SIZE-1:0] w_addr_b, next_w_addr_b, next2_w_addr_b;
 
   logic [ADDR_SIZE-1:0] r_ptr_addr;
   logic [PTR_SIZE-1:0]  r_ptr_b, next_r_ptr_b;
-  logic [PTR_SIZE-1:0]  r_ptr_g;
   logic [ADDR_SIZE-1:0] w_addr_g_sync2, w_addr_g_sync1;
   logic [ADDR_SIZE-1:0] w_addr_b_sync;
   logic [PTR_SIZE-1:0]  w_ptr_b_sync;
@@ -42,43 +40,45 @@ module rx_async_gearbox (
 
 
   //// write (clk_in) domain
-  assign next_w_ptr_b = w_ptr_b + 32;
-  //assign wr_en = valid_in_buf && ~clk_in_reset;
+  assign next_w_addr_b = w_addr_b + 1;
+  assign next2_w_addr_b = w_addr_b + 2;
 
   always_ff @(posedge clk_in or posedge clk_in_reset) begin
     if (clk_in_reset) begin
-      w_ptr_b <= 0;
+      w_addr_b <= 0;
       w_addr_g <= 0;
     end else begin
-      w_ptr_b <= next_w_ptr_b;
-      w_addr_g <= (next_w_ptr_b >> 5) ^ (next_w_ptr_b >> 6);
+      w_addr_b <= next_w_addr_b;
+      w_addr_g <= next2_w_addr_b ^ (next2_w_addr_b >> 1);
     end
   end
 
   always_ff @(posedge clk_in) begin
     if (~clk_in_reset)
-      buffer[w_ptr_b>>5] <= data_in;
+      buffer[w_addr_b] <= data_in;
   end
 
 
 
   //// read (clk_out) domain
   assign next_r_ptr_b = bitslip ? r_ptr_b + 67 : r_ptr_b + 66;
-  assign empty = (next_r_ptr_b > w_ptr_b_sync) && (r_ptr_b <= w_ptr_b_sync);
+  assign empty = (next_r_ptr_b > (w_ptr_b_sync+32)) && (r_ptr_b <= (w_ptr_b_sync+32));
 
   always_ff @(posedge clk_out or posedge clk_out_reset) begin
     if (clk_out_reset) begin
       r_ptr_b <= 0;
-      r_ptr_g <= 0;
     end else if (~empty && ~clk_out_reset) begin
       r_ptr_b <= next_r_ptr_b;
-      r_ptr_g <= next_r_ptr_b ^ (next_r_ptr_b >> 1);
     end
   end
 
+  always_ff @(negedge clk_out or posedge clk_out_reset) begin
+    if (clk_out_reset) w_addr_g_sync1 <= 0;
+    else               w_addr_g_sync1 <= w_addr_g;
+  end
   always_ff @(posedge clk_out or posedge clk_out_reset) begin
-    if (clk_out_reset) {w_addr_g_sync2, w_addr_g_sync1} <= 0;
-    else           {w_addr_g_sync2, w_addr_g_sync1} <= {w_addr_g_sync1, w_addr_g};
+    if (clk_out_reset) w_addr_g_sync2 <= 0;
+    else               w_addr_g_sync2 <= w_addr_g_sync1;
   end
 
   always_comb begin

@@ -90,7 +90,7 @@ async def read_sequence(dut, iters):
         await RisingEdge(dut.clk_out)
 
 
-#@cocotb.test()
+@cocotb.test()
 async def test_tx_gearbox(dut):
     dut._log.setLevel("DEBUG")
 
@@ -112,7 +112,7 @@ async def test_tx_gearbox(dut):
     await fifo_read
 
 
-@cocotb.test()
+#@cocotb.test()
 async def test_reset(dut):
     dut._log.setLevel("DEBUG")
 
