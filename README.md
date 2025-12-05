@@ -1,7 +1,6 @@
-# (Under Construction)
 # Low latency 40Gb Ethernet soft core.
 Designed for Stratix 10 series FPGAs
-with the goal of achieving the absolute minimum latency possible.
+
 
 ### Motivation
 
